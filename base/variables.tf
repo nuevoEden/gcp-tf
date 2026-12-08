@@ -33,9 +33,9 @@ variable "folder_id" {
 }
 
 variable "region" {
-  description = "Default region (europe-west3 = Frankfurt)."
+  description = "Default region (europe-west8 = Milan)."
   type        = string
-  default     = "europe-west3"
+  default     = "europe-west8"
 }
 
 variable "apis" {
@@ -66,6 +66,8 @@ variable "terraform_sa_roles" {
     "roles/compute.securityAdmin",           # firewall rules
     "roles/iam.serviceAccountAdmin",         # create SAs (e.g. GKE node SA)
     "roles/iam.serviceAccountUser",          # attach SAs to nodes (~ iam:PassRole)
+    # Lab trade-off: projectIamAdmin lets this SA grant itself any role (incl. owner).
+    # In production, restrict it with an IAM condition limiting which roles it can grant.
     "roles/resourcemanager.projectIamAdmin", # grant roles to those SAs
     "roles/serviceusage.serviceUsageAdmin",  # enable more APIs later
   ]

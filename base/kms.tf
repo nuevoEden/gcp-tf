@@ -9,6 +9,10 @@ resource "google_kms_key_ring" "this" {
 resource "google_kms_crypto_key" "tfstate" {
   name     = "tfstate"
   key_ring = google_kms_key_ring.this.id # No rotation_period: every new version costs ~$0.06/month.
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 data "google_storage_project_service_account" "gcs" {
