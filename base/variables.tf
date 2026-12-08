@@ -61,11 +61,11 @@ variable "terraform_sa_roles" {
   description = "Project-level roles for the Terraform service account (enough to build VPC + GKE)."
   type        = list(string)
   default = [
-    "roles/container.admin",                 # GKE clusters & node pools
-    "roles/compute.networkAdmin",            # VPC, subnets, routers, NAT
-    "roles/compute.securityAdmin",           # firewall rules
-    "roles/iam.serviceAccountAdmin",         # create SAs (e.g. GKE node SA)
-    "roles/iam.serviceAccountUser",          # attach SAs to nodes (~ iam:PassRole)
+    "roles/container.admin",         # GKE clusters & node pools
+    "roles/compute.networkAdmin",    # VPC, subnets, routers, NAT
+    "roles/compute.securityAdmin",   # firewall rules
+    "roles/iam.serviceAccountAdmin", # create SAs (e.g. GKE node SA)
+    "roles/iam.serviceAccountUser",  # attach SAs to nodes (~ iam:PassRole)
     # Lab trade-off: projectIamAdmin lets this SA grant itself any role (incl. owner).
     # In production, restrict it with an IAM condition limiting which roles it can grant.
     "roles/resourcemanager.projectIamAdmin", # grant roles to those SAs
