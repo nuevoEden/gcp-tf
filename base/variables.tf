@@ -51,6 +51,7 @@ variable "apis" {
     "compute.googleapis.com",              # VPC, subnets, firewalls, VMs
     "container.googleapis.com",            # GKE
     "storage.googleapis.com",              # GCS (state bucket)
+    "cloudkms.googleapis.com",             # KMS (CMEK for state bucket)
     "logging.googleapis.com",
     "monitoring.googleapis.com",
   ]

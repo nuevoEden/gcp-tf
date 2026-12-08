@@ -14,9 +14,7 @@ terraform {
 }
 
 provider "google" {
-  region = var.region
-
-  # Bill API quota to this project, not Google's shared gcloud project.
+  region                = var.region
   user_project_override = true
   billing_project       = var.quota_project
 }

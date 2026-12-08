@@ -69,7 +69,7 @@ quota_project      = "<sandbox-id>"
 
 ```bash
 cd base
-mv backend.tf backend.tf.later
+echo 'terraform { backend "local" {} }' > backend_override.tf   # local state until the bucket exists
 terraform init
 terraform apply -target=google_project.this
 ```
@@ -117,10 +117,10 @@ Alerts only (€1, at 1% / 50% / 100% + forecast). Free trial is the real €0 g
 
 ### 11. State to bucket
 
-`backend.tf.later`: set `bucket = "<project-id>-tfstate"`.
+`state.tf` backend block: set `bucket = "<project-id>-tfstate"`.
 
 ```bash
-mv backend.tf.later backend.tf
+rm backend_override.tf
 terraform init -migrate-state
 terraform plan                      # no changes
 rm terraform.tfstate terraform.tfstate.backup

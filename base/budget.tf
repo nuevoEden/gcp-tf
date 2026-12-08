@@ -1,6 +1,3 @@
-# Budget = ALERT only, it does NOT stop spending.
-# Lives on the billing account, filtered to this project.
-# Emails go to billing account admins (you).
 resource "google_billing_budget" "lab" {
   billing_account = var.billing_account_id
   display_name    = google_project.this.project_id

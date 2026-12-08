@@ -1,19 +1,26 @@
-# ---------------------------------------------------------------------------
-# 4. Remote state bucket  (≈ S3 backend; GCS has native locking, no DynamoDB)
-# ---------------------------------------------------------------------------
+terraform {
+  backend "gcs" {
+    bucket = "gcp-practice-lab-b89f36-tfstate"
+    prefix = "base"
+  }
+}
+
 resource "google_storage_bucket" "tfstate" {
   project  = google_project.this.project_id
-  name     = "${google_project.this.project_id}-tfstate" # bucket names are global too
+  name     = "${google_project.this.project_id}-tfstate"
   location = var.region
 
-  uniform_bucket_level_access = true       # IAM only, no ACLs
-  public_access_prevention    = "enforced" # ≈ S3 Block Public Access
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
 
   versioning {
     enabled = true
   }
 
-  # Keep only the last 10 non-current state versions.
+  encryption {
+    default_kms_key_name = google_kms_crypto_key.tfstate.id
+  }
+
   lifecycle_rule {
     condition {
       num_newer_versions = 10
@@ -24,13 +31,14 @@ resource "google_storage_bucket" "tfstate" {
     }
   }
 
-  # Lab: allow destroy even if it contains state files.
-  force_destroy = true
+  force_destroy = false
 
-  depends_on = [google_project_service.apis]
+  depends_on = [
+    google_project_service.apis,
+    google_kms_crypto_key_iam_member.gcs_tfstate,
+  ]
 }
 
-# Terraform SA can read/write state – granted on the BUCKET only, not the project.
 resource "google_storage_bucket_iam_member" "terraform_state" {
   bucket = google_storage_bucket.tfstate.name
   role   = "roles/storage.objectAdmin"
