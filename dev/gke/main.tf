@@ -6,6 +6,17 @@ output "running_as" {
 
 data "google_client_config" "this" {}
 
+data "http" "my_ip" {
+  url = "https://ipv4.icanhazip.com"
+}
+
+locals {
+  authorized_networks = concat(
+    [{ cidr_block = "${chomp(data.http.my_ip.response_body)}/32", display_name = "current-ip" }],
+    var.authorized_networks,
+  )
+}
+
 module "vpc" {
   source = "../../modules/vpc"
 
@@ -25,6 +36,6 @@ module "gke" {
   subnetwork          = module.vpc.subnetwork_id
   pods_range_name     = module.vpc.pods_range_name
   services_range_name = module.vpc.services_range_name
-  authorized_networks = var.authorized_networks
+  authorized_networks = local.authorized_networks
   deletion_protection = false
 }

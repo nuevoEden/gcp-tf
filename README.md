@@ -63,10 +63,10 @@ terraform init -migrate-state
 
 ## dev/gke
 
-`dev/gke/terraform.tfvars` (IPv4 only, `curl -4 ifconfig.me`):
+Your current public IPv4 is fetched at plan time and added to the control-plane allowlist. If it changes, run `terraform apply` again. Extra CIDRs are optional, in `dev/gke/terraform.tfvars`:
 
 ```hcl
-authorized_networks = [{ cidr_block = "<your-ip>/32", display_name = "home" }]
+authorized_networks = [{ cidr_block = "<cidr>", display_name = "office" }]
 ```
 
 ```bash
