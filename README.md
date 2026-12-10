@@ -90,6 +90,36 @@ $(terraform output -raw argocd_port_forward)
 
 UI: http://localhost:8080, user `admin`, password: `eval "$(terraform output -raw argocd_admin_password)"`.
 
+### Git repository access
+
+The repo is private, so Argo CD reads it over SSH with a read-only deploy key.
+
+```
+ Terraform (dev/argocd)                 GitHub
+ ┌───────────────────────────┐          ┌──────────────────────┐
+ │ tls_private_key (ED25519) │──pub────►│ Deploy key (read)    │
+ │        │ private          │          │ nuevoEden/gcp-tf     │
+ │        ▼                  │          └──────────▲───────────┘
+ │ Secret repo-gcp-tf        │                     │ git clone (SSH)
+ │  ns argocd                │                     │
+ │  label secret-type=repo   │──watched by──► argocd-repo-server
+ └───────────────────────────┘
+```
+
+1. Apply. This creates the key pair and the `repository` Secret:
+   ```bash
+   cd dev/argocd
+   terraform init -upgrade
+   terraform apply
+   ```
+2. Add the public key to GitHub as a read-only deploy key:
+   ```bash
+   gh repo deploy-key add <(terraform output -raw deploy_key_public) -R nuevoEden/gcp-tf -t argocd-lab
+   ```
+3. Verify: in the Argo CD UI, go to Settings → Repositories. `git@github.com:nuevoEden/gcp-tf.git` should show **Successful**.
+
+The private key lives in Terraform state, which is the KMS-encrypted GCS bucket. Only the public key is output.
+
 ## Teardown
 
 ```bash

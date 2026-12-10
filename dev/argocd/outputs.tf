@@ -38,3 +38,7 @@ output "argocd_port_forward" {
 output "argocd_admin_password" {
   value = module.argocd.admin_password
 }
+
+output "deploy_key_public" {
+  value = tls_private_key.deploy_key.public_key_openssh
+}
