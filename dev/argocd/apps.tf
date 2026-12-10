@@ -59,7 +59,7 @@ resource "kubernetes_manifest" "root" {
       source = {
         repoURL        = local.repo_url
         targetRevision = "main"
-        path           = "k8s/argocd-apps"
+        path           = "k8s/helm-apps"
       }
       destination = {
         server    = "https://kubernetes.default.svc"
