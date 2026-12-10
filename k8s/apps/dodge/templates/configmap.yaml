@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-html
+  labels:
+    {{- include "dodge.labels" . | nindent 4 }}
+data:
+  index.html: |
+    {{- tpl (.Files.Get "files/index.html") . | nindent 4 }}
