@@ -16,6 +16,12 @@ variable "spot" {
   default     = true
 }
 
+variable "exec_enabled" {
+  description = "Enable the web terminal (pod exec) in the Argo CD UI."
+  type        = bool
+  default     = false
+}
+
 variable "values" {
   description = "Extra Helm values (YAML strings), merged after the module defaults."
   type        = list(string)

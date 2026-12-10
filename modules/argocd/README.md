@@ -57,6 +57,7 @@ The caller must configure the `helm` provider against the target cluster.
 | `namespace` | string | `argocd` | Namespace to install into (created) |
 | `chart_version` | string | `10.20.9` | argo-cd chart version (Argo CD v3.6.6) |
 | `spot` | bool | `true` | Pin all pods to Spot capacity |
+| `exec_enabled` | bool | `false` | Web terminal (pod exec) in the UI. Keep off outside labs; use audited `kubectl exec` |
 | `values` | list(string) | `[]` | Extra YAML values, merged after defaults |
 
 ## Outputs

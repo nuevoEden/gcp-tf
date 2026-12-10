@@ -9,6 +9,7 @@ locals {
     }
     configs = {
       params = { "server.insecure" = true }
+      cm     = { "exec.enabled" = var.exec_enabled }
     }
     dex           = { enabled = false }
     notifications = { enabled = false }
