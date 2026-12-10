@@ -1,6 +1,6 @@
 # gcp-tf
 
-GCP lab in Terraform: project bootstrap + GKE Autopilot.
+GCP lab in Terraform: project bootstrap + GKE Autopilot + Argo CD.
 
 ## AWS → GCP
 
@@ -19,11 +19,12 @@ GCP lab in Terraform: project bootstrap + GKE Autopilot.
 
 ```
 base/        project, APIs, tf-deploy-sa, KMS, state bucket, budget   (runs as your user)
-modules/     vpc, gke-autopilot
+modules/     vpc, gke-autopilot, argocd
 dev/gke/     VPC + GKE Autopilot                                    (runs as tf-deploy-sa)
+dev/argocd/  Argo CD on the lab cluster (Helm)                      (runs as tf-deploy-sa)
 ```
 
-State: `gs://<project-id>-tfstate`, prefixes `base`, `dev/gke`.
+State: `gs://<project-id>-tfstate`, prefixes `base`, `dev/gke`, `dev/argocd`.
 
 ## base
 
@@ -75,6 +76,19 @@ terraform init
 terraform apply
 gcloud container clusters get-credentials lab --region europe-west8
 ```
+
+## dev/argocd
+
+Separate root so the `helm` provider is configured from an existing cluster. Apply `dev/gke` first.
+
+```bash
+cd dev/argocd
+terraform init
+terraform apply
+$(terraform output -raw argocd_port_forward)
+```
+
+UI: http://localhost:8080, user `admin`, password: `eval "$(terraform output -raw argocd_admin_password)"`.
 
 ## Teardown
 
